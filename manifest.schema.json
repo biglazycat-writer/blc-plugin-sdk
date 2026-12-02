@@ -167,7 +167,8 @@
                 "enum": [
                   "tab",
                   "panel",
-                  "window"
+                  "window",
+                  "editor"
                 ]
               },
               "multiple": {

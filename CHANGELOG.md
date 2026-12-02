@@ -4,6 +4,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [1.9.0] - 2026-12-02
+
+- 新增 API 修订 9 编辑器内联视图：视图 `defaultLocation` 支持 `editor`，页面开在文章编辑器右侧并随文章切换。
+- 新增 `documents.onDidChange`、`documents.review` 与 `documents.reviewRange`：跟随绑定文稿，读取审稿投影，按 `draftHash` 定位并替换选区，或把选区交给平台 AI。
+- 声明修订 9 需要 `minimumApiRevision: 9`；最低客户端版本随修订登记为 0.4.18。已有 API 1 契约保持稳定。
+
 ## [1.8.0] - 2026-11-22
 
 - 新增 API 修订 8 插件图标：清单 `icon` 支持内置图标名（`tabler:`/`lucide:`）、包内图片相对路径（`.png/.jpg/.jpeg/.webp`，不超过 256 KiB）与不超过 8 个字符的 emoji/短文本。

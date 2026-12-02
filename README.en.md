@@ -8,7 +8,7 @@ The official plugin SDK for BigLazyCat Writer: type definitions, the manifest sc
 - Backend runtime: Node `>=22.23.3 <23.0.0`
 - API major version 1, extended by revisions: revision 1 adds chunked document export, revision 2 adds color scheme, page readiness and user-entry declarations, revision 3 adds document navigation
 - Revision 4 adds `OCRProviderService` and `SpeechProviderService` contracts with standard byte-chunk results; revision 5 adds general text generation; revision 6 adds structured OCR and the independent `text.translate` contract
-- Revision 7 lets plugins decide which user-facing feature entries appear; revision 8 allows a plugin icon to be declared in the manifest
+- Revision 7 lets plugins decide which user-facing feature entries appear; revision 8 allows a plugin icon to be declared in the manifest; revision 9 adds inline editor views and the review projection
 - License: [MIT](LICENSE)
 
 ## Quick start
@@ -85,3 +85,11 @@ Declare an icon in the manifest's `icon` field; it appears on the plugin page, s
 - `🐱`: an emoji or short text of at most 8 characters.
 
 Declaring `icon` requires `minimumApiRevision: 8`; without it the UI keeps the puzzle-piece placeholder. Validation rules and error codes are described in the host's `docs/plugin-contract.md`, revision 8 section.
+
+## Inline editor views and review
+
+`defaultLocation: "editor"` opens the page beside the article editor and follows the article you switch to; it requires `minimumApiRevision: 9`. Use `documents.onDidChange` to follow the document bound to the view — `null` means the editor is unavailable.
+
+`documents.review()` returns the review projection of the document or the selection: `text`, the starting `offset`, `draftHash` and `format`. Offsets are UTF-16 and relative to the projected text, not to the Markdown source.
+
+`documents.reviewRange()` locates a range with `from`, `to`, `expected` and `draftHash`, then replaces it with `replacement` or hands it to platform AI with `agent: true`. The host refuses the write when `draftHash` no longer matches.

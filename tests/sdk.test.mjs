@@ -10,7 +10,7 @@ test('standard plugin activation preserves cleanup', async () => {
   const dispose = await plugin.activate({ register: () => called++ });
   assert.equal(called, 1); dispose(); assert.equal(called, 2);
   assert.equal(apiVersion, 1);
-  assert.equal(apiRevision, 8);
+  assert.equal(apiRevision, 9);
   assert.throws(() => definePlugin(null), TypeError);
 });
 test('browser entry refuses a host without the matching bridge', async () => {
@@ -55,4 +55,13 @@ test('revision 8 declares the plugin icon in three forms', async () => {
   assert.match(icon.description, /revision 8/);
   assert.match(icon.description, /minimumApiRevision: 8/);
   assert.match(icon.description, /256 KiB/);
+});
+
+test('revision 9 opens views in the editor and exposes the review bridge', async () => {
+  const schema = JSON.parse(await readFile(new URL('../manifest.schema.json', import.meta.url), 'utf8'));
+  const view = schema.properties.contributes.properties.views.items;
+  assert.deepEqual(view.properties.defaultLocation.enum, ['tab', 'panel', 'window', 'editor']);
+  const browser = await readFile(new URL('../browser.d.ts', import.meta.url), 'utf8');
+  assert.match(browser, /revision 9/);
+  for (const member of ['onDidChange', 'review(', 'reviewRange(']) assert.ok(browser.includes(member), member);
 });

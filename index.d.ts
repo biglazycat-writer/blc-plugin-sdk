@@ -1,5 +1,5 @@
 export const apiVersion: 1;
-export const apiRevision: 8;
+export const apiRevision: 9;
 export { PluginError, waitForTask, readDocument } from './helpers.js';
 export type { WaitOptions, TaskWaitOptions, ExportedDocument } from './helpers.js';
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -27,7 +27,7 @@ export interface Operation { operationId: string; state: 'pending' | 'completed'
 export interface ResourceRequest { workspaceId: string; workspaceSession: string; path?: string; query?: string; offset?: number; limit?: number; content?: string; expectedHash?: string; operationId?: string }
 export interface Resource { path: string; name: string; kind: string; size?: number }
 export interface Task { id: string; pluginId: string; version: string; generation: string; command: string; context: InvocationContext; state: 'waiting'|'running'|'cancelling'|'completed'|'failed'|'cancelled'|'interrupted'|'uncertain'; progress: number; message?: string; hasResult: boolean; result?: Json; error?: string; errorCode?: string }
-export interface ViewOptions { location?: 'tab'|'panel'|'window'; context?: InvocationContext; state?: Json; instanceId?: string }
+export interface ViewOptions { location?: 'tab'|'panel'|'window'|'editor'; context?: InvocationContext; state?: Json; instanceId?: string }
 export interface ViewSession { pluginId: string; viewId: string; instanceId: string; title: string; location: string; context: InvocationContext; state?: Json; dirty: boolean; connected: boolean; theme?: Record<string,string>; colorScheme: ColorScheme; uiReady: boolean; timings?: Record<string, number> }
 export interface SharedAPI {
   images: { list(request?: {query?:string;offset?:number;limit?:number;workspaceId?:string;workspaceSession?:string}): Promise<{items:{id:string;name:string;src:string;width:number;height:number}[];total:number}>; read(request:{src:string;offset?:number;limit?:number;hash?:string;workspaceId?:string;workspaceSession?:string}): Promise<{chunk:string;total:number;hash:string}> };
