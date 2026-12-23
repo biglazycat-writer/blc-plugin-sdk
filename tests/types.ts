@@ -29,6 +29,8 @@ await structuredOCR.start({transferId:'page',format:'markdown'},invocation);
 void structuredContribution; void translationContribution; void invalidContribution; void document; void translatedText;
 
 definePlugin(async ctx => {
+  const fonts: string[] = await ctx.ui.listSystemFonts();
+  void fonts;
   const models = await ctx.ai.models();
   const generation = await ctx.ai.generate({prompt:'处理输入文本',modelId:models[0]?.id,maxTokens:4096},{signal:invocation.signal});
   const generatedText: string = generation.text;
@@ -45,6 +47,8 @@ definePlugin(async ctx => {
 });
 
 declare const browser: BrowserAPI;
+const fonts: string[] = await browser.ui.listSystemFonts();
+void fonts;
 const task = await waitForTask(browser.tasks, 'task', { signal: new AbortController().signal });
 const result: Json | undefined = task.result;
 const error = new PluginError('DRAFT_CONFLICT', 'changed');

@@ -10,7 +10,7 @@ test('standard plugin activation preserves cleanup', async () => {
   const dispose = await plugin.activate({ register: () => called++ });
   assert.equal(called, 1); dispose(); assert.equal(called, 2);
   assert.equal(apiVersion, 1);
-  assert.equal(apiRevision, 9);
+  assert.equal(apiRevision, 10);
   assert.throws(() => definePlugin(null), TypeError);
 });
 test('browser entry refuses a host without the matching bridge', async () => {

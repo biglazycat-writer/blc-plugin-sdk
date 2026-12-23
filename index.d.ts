@@ -35,7 +35,7 @@ export interface SharedAPI {
   documents: { snapshot(target: DocumentTarget): Promise<DocumentSnapshot>; export(request: DocumentTarget & { exportId?: string; offset?: number; limit?: number }): Promise<DocumentExportChunk>; apply(change: DocumentChange): Promise<Operation>; operation(operationId: string): Promise<Operation> };
   storage: { get(key: string, workspaceId?: string): Promise<Json>; set(key: string, value: Json, workspaceId?: string): Promise<void> };
   views: { open(view: string, options?: ViewOptions): Promise<ViewSession> };
-  ui: { notify(message: string): Promise<void>; openFile(options?: Json): Promise<string>; saveFile(options?: Json): Promise<string>; openExternal(url: string): Promise<void>; openDocument(target: DocumentNavigationTarget): Promise<void> };
+  ui: { /** API 1 revision 10. Installed font family names usable in CSS and Canvas; no file paths or font bytes. */ listSystemFonts(): Promise<string[]>; notify(message: string): Promise<void>; openFile(options?: Json): Promise<string>; saveFile(options?: Json): Promise<string>; openExternal(url: string): Promise<void>; openDocument(target: DocumentNavigationTarget): Promise<void> };
 }
 export interface PluginContext extends SharedAPI {
   apiVersion: 1; apiRevision: number; pluginId: string; generation: string; dataDir: string;

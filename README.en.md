@@ -93,3 +93,7 @@ Declaring `icon` requires `minimumApiRevision: 8`; without it the UI keeps the p
 `documents.review()` returns the review projection of the document or the selection: `text`, the starting `offset`, `draftHash` and `format`. Offsets are UTF-16 and relative to the projected text, not to the Markdown source.
 
 `documents.reviewRange()` locates a range with `from`, `to`, `expected` and `draftHash`, then replaces it with `replacement` or hands it to platform AI with `agent: true`. The host refuses the write when `draftHash` no longer matches.
+
+## Installed fonts
+
+API revision 10 adds `ui.listSystemFonts()` for the browser and plugin backend. It returns installed font family names usable in CSS and Canvas, without font files or paths. Enumeration failures use `FONT_ENUMERATION_FAILED`. Declare `minimumApiRevision: 10` and `engines.biglazycat: ">=0.4.20"` when using this method.

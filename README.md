@@ -94,3 +94,7 @@ npm pack --dry-run  # 核对 npm 包内容
 `documents.review()` 取当前文稿或选区的审稿投影：`text`、起始 `offset`、`draftHash` 与 `format`。偏移是 UTF-16，相对投影文本，不是 Markdown 源码。
 
 `documents.reviewRange()` 用 `from`、`to`、`expected` 与 `draftHash` 定位原文，可替换为 `replacement`，或传 `agent: true` 交给平台 AI 处理。`draftHash` 不一致时宿主拒绝写入。
+
+## 本机字体
+
+修订 10 的 `ui.listSystemFonts()` 返回本机已安装字体的家族名称，可用于 CSS 和 Canvas。读取失败时返回 `FONT_ENUMERATION_FAILED`；接口不提供字体文件或路径。使用该能力需声明 `minimumApiRevision: 10` 和 `engines.biglazycat: ">=0.4.20"`。

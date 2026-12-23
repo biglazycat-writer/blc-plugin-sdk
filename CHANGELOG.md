@@ -4,6 +4,11 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [1.10.0] - 未发布
+
+- 新增 API 修订 10 的 `ui.listSystemFonts()`，提供本机已安装字体的家族名称，用于 CSS 与 Canvas 排版。
+- 新能力最低客户端为 0.4.20；枚举失败返回 `FONT_ENUMERATION_FAILED`，不返回字体路径或文件内容。
+
 ## [1.9.0] - 2026-12-02
 
 - 新增 API 修订 9 编辑器内联视图：视图 `defaultLocation` 支持 `editor`，页面开在文章编辑器右侧并随文章切换。
